@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revoxel187 | Rushikesh Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --bg-dark: #080808;
+            --card-bg: rgba(20, 20, 20, 0.6);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        h1, h2, h3, .brand-font { font-family: 'Space Grotesk', sans-serif; }
+
+        /* --- OPENING ANIMATION --- */
+        #opening-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .loader-bar { width: 200px; height: 2px; background: #222; margin-top: 15px; position: relative; border-radius: 4px; overflow: hidden; }
+        .loader-progress { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--neon-cyan); animation: load 2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
+
+        /* --- CARDS --- */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px -10px rgba(0, 243, 255, 0.15);
+        }
+
+        .text-gradient-brand {
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-social { transition: background 0.3s, color 0.3s; }
+        .btn-social:hover { background: white; color: black; }
+
+        /* Glowing Button for AI */
+        .btn-glow {
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+            transition: 0.3s;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            background: #06b6d4;
+            color: black;
+            border-color: #06b6d4;
+        }
+
+    </style>
+</head>
+<body onload="startSite()">
+
+    <div id="opening-screen">
+        <h1 class="text-4xl font-bold tracking-tight text-white mb-2">REVOXEL<span class="text-cyan-500">187</span></h1>
+        <p class="text-gray-500 text-xs tracking-widest uppercase">Initializing System</p>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+        
+        <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black/80 backdrop-blur-md border-b border-white/5">
+            <div class="font-bold text-lg tracking-wide text-white brand-font">RUSHIKESH<span class="text-cyan-500">.DEV</span></div>
+            
+            <div class="flex items-center gap-6">
+                <a href="https://rushikehai.vercel.app" target="_blank" class="hidden md:flex btn-glow border border-cyan-500/50 text-cyan-400 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider items-center gap-2">
+                    <i class="fas fa-bolt"></i> RUN AI
+                </a>
+
+                <div class="h-6 w-px bg-white/10 hidden md:block"></div>
+
+                <a href="https://instagram.com/revoxel187" target="_blank" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-lg"></i></a>
+                <a href="https://youtube.com/@revoxel187" target="_blank" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube text-lg"></i></a>
+            </div>
+        </nav>
+
+        <header class="min-h-screen flex flex-col items-center justify-center text-center px-6 relative pt-20">
+            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-900/20 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="mb-6 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 inline-block">
+                <span class="text-cyan-400 text-xs font-bold tracking-wider uppercase">Full Stack Developer</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
+                Hi, I'm <span class="text-gradient-brand">Rushikesh</span>
+            </h1>
+            
+            <p class="text-gray-400 max-w-xl text-lg mb-10 leading-relaxed font-light">
+                A 15-year-old creator building the next generation of web experiences.
+            </p>
+
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="https://rushikehai.vercel.app" target="_blank" class="btn-glow border border-cyan-500 bg-cyan-500/10 px-8 py-3 rounded-full font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-rocket"></i> Launch Rushikesh AI
+                </a>
+                
+                <a href="https://instagram.com/revoxel187" class="btn-social border border-white/20 bg-white/5 px-8 py-3 rounded-full font-medium text-white flex items-center gap-2">
+                    <i class="fab fa-instagram text-pink-500"></i> Instagram
+                </a>
+            </div>
+        </header>
+
+        <section class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="flex items-end gap-4 mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Selected Work</h2>
+                <div class="h-px bg-white/20 flex-1 mb-2"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <a href="https://rushikehai.vercel.app" target="_blank" class="glass-card p-8 rounded-2xl group relative block cursor-pointer">
+                    <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1">
+                        <i class="fas fa-external-link-alt text-white"></i>
+                    </div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-robot text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-bold border border-blue-500/30 text-blue-400 px-2 py-1 rounded bg-blue-500/10">LIVE APP</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-blue-400 transition">Rushikesh AI</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">Advanced personal assistant with memory capabilities. Built to assist with coding and creative writing.</p>
+                    <div class="text-blue-400 text-sm font-bold flex items-center gap-2">
+                        Click to Open <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <div class="glass-card p-8 rounded-2xl group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-purple-600/20 flex items-center justify-center text-purple-400">
+                            <i class="fas fa-layer-group text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-bold border border-purple-500/30 text-purple-400 px-2 py-1 rounded">PLATFORM</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-purple-400 transition">DigiWorld</h3>
+                    <p class="text-gray-400 leading-relaxed">A futuristic web platform concept focusing on immersive user interfaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 max-w-7xl mx-auto bg-white/5 rounded-3xl mb-20">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Interests</h2>
+                <p class="text-gray-400">The stories that fuel my creativity.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl border-l-4 border-purple-500 bg-black/40">
+                    <h3 class="font-bold text-xl mb-1 text-white">Jujutsu Kaisen</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Dark Fantasy</p>
+                    <p class="text-sm text-gray-300">Sorcery, Curses, and the Limitless.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl border-l-4 border-yellow-500 bg-black/40">
+                    <h3 class="font-bold text-xl mb-1 text-white">One Piece</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Adventure</p>
+                    <p class="text-sm text-gray-300">Freedom, Dreams, and the Grand Line.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl border-l-4 border-orange-500 bg-black/40">
+                    <h3 class="font-bold text-xl mb-1 text-white">Dragon Ball</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Martial Arts</p>
+                    <p class="text-sm text-gray-300">Breaking limits and Saiyan pride.</p>
+                </div>
+                
+                 <div class="glass-card p-6 rounded-xl border-l-4 border-red-500 bg-black/40">
+                    <h3 class="font-bold text-xl mb-1 text-white">Naruto</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Ninja Way</p>
+                    <p class="text-sm text-gray-300">Perseverance and the Will of Fire.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl border-l-4 border-green-500 bg-black/40">
+                    <h3 class="font-bold text-xl mb-1 text-white">Hunter x Hunter</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Strategy</p>
+                    <p class="text-sm text-gray-300">The complexity of Nen and adventure.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-8 text-center border-t border-white/5 text-gray-600 text-sm">
+            <p>© 2026 Revoxel187. Designed & Developed by Rushikesh.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function startSite() {
+            setTimeout(() => {
+                const opener = document.getElementById('opening-screen');
+                const content = document.getElementById('main-content');
+                opener.style.opacity = '0';
+                setTimeout(() => {
+                    opener.style.display = 'none';
+                    content.style.opacity = '1';
+                }, 800);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
